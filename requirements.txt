@@ -1,0 +1,10 @@
+# PrivacyGuard — Python 3.12+
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+pydantic==2.10.3
+email-validator==2.2.0    # requerido por EmailStr
+httpx==0.28.1           # cliente HTTP p/ HIBP (+ usado pelo TestClient)
+jinja2==3.1.4           # dashboard mínimo
+python-multipart==0.0.12
+pytest==8.3.4

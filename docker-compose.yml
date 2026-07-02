@@ -1,0 +1,15 @@
+services:
+  privacyguard:
+    build: .
+    container_name: privacyguard
+    ports:
+      - "127.0.0.1:8000:8000"      # só localhost
+    environment:
+      # sem HIBP_API_KEY o breach check corre em modo mock (seguro p/ demo)
+      - HIBP_API_KEY=${HIBP_API_KEY:-}
+      - DATABASE_URL=sqlite:////data/privacyguard.db
+    volumes:
+      - pg_data:/data               # persistência da BD SQLite
+
+volumes:
+  pg_data:
